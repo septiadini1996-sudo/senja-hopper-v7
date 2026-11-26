@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Senja Hopper — Pos Udara</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; background: #17100a; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas { display: block; touch-action: none; -webkit-user-select: none; user-select: none; }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="720"></canvas>
+<script>
+  // Fit the 1280x720 stage into the window, letterboxed, always whole.
+  (function () {
+    var c = document.getElementById('game');
+    function fit() {
+      var s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      c.style.width = Math.floor(1280 * s) + 'px';
+      c.style.height = Math.floor(720 * s) + 'px';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
